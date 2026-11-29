@@ -176,9 +176,13 @@ const sidebars: SidebarsConfig = {
       label: 'Concerns',
     },
     {
-      type: 'doc',
-      id: 'mystic_auth/database/design',
+      type: 'category',
       label: 'Database',
+      link: {
+        type: 'doc',
+        id: 'mystic_auth/database/design',
+      },
+      items: ['mystic_auth/database/migration-baseline'],
     },
     {
       type: 'category',
