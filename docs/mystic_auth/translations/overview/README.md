@@ -14,9 +14,9 @@ how this fits into the rest of `frontend/src/mystic_auth/`.
 | Language | Code | Native label |
 | -------- | ---- | ------------ |
 | English  | `en` | English      |
-| Hindi    | `hi` | हिंदी        |
+| Hindi    | `hi` | हिंदी         |
 | Marathi  | `mr` | मराठी        |
-| Gujarati | `gu` | ગુજરાતી      |
+| Gujarati | `gu` | ગુજરાતી       |
 
 ---
 

@@ -17,7 +17,6 @@ const config: Config = {
 
   organizationName: 'Nachiket-2024',
   projectName: 'mystic-auth-docs',
-  deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',

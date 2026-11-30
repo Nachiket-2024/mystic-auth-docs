@@ -23,9 +23,10 @@ npm run start
 
 ## Deploying
 
-Every push to `main` builds the site and publishes it to the `gh-pages`
-branch automatically via [`.github/workflows/ci.yml`](.github/workflows/ci.yml),
-which GitHub Pages serves from. No manual step needed.
+Every push to `main` builds the site and deploys it to GitHub Pages
+automatically via [`.github/workflows/ci.yml`](.github/workflows/ci.yml). No
+manual step needed. The repository's **Settings → Pages → Source** must be set
+to **GitHub Actions**.
 
 ---
 
