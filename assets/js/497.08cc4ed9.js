@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmystic_auth_docs=self.webpackChunkmystic_auth_docs||[]).push([["497"],{13192(c,e,s){s.d(e,{createArchitectureServices:()=>t.S});var t=s(84549);s(80184)}}]);
