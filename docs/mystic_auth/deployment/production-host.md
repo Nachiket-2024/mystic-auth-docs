@@ -54,7 +54,7 @@ The production-shaped Compose files include:
 
 ```mermaid
 %%{init: {"themeVariables": {"lineColor": "#334155"}} }%%
-flowchart LR
+flowchart TD
     Internet["Internet"] --> Entry["caddy or tunnel service<br/>public TLS entrypoint"]
     Entry --> FE["frontend (nginx)<br/>SPA + same-origin API proxy"]
     FE --> BE["backend (FastAPI)"]

@@ -52,6 +52,8 @@ const config: Config = {
     locales: ['en'],
   },
 
+  clientModules: ['./src/clientModules/readableDiagrams.ts'],
+
   markdown: {
     mermaid: true,
   },

@@ -5,14 +5,17 @@
 .docusaurus-mermaid-container,
 .mermaid {
   display: flex;
-  justify-content: center;
   align-items: center;
+  overflow-x: auto;
 }
 
+/* Auto margins center the diagram without cutting off its left edge when it
+   is wider than the container (clientModules/readableDiagrams.ts) */
 .docusaurus-mermaid-container svg,
 .mermaid svg {
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
 }
 
 .docusaurus-mermaid-container .nodeLabel,
@@ -143,4 +146,129 @@
 [data-theme='dark'] .docusaurus-mermaid-container .note {
   fill: var(--brand-canvas-dark) !important;
   stroke: var(--brand-500) !important;
+}
+
+/* Readability: each rule below fixes text or lines that were hard to see */
+
+/* Edge labels: Mermaid's own grey backing is too light for dark mode text */
+.docusaurus-mermaid-container .edgeLabel p,
+.docusaurus-mermaid-container .edgeLabel rect {
+  background-color: var(--brand-50) !important;
+  fill: var(--brand-50) !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .edgeLabel p,
+[data-theme='dark'] .docusaurus-mermaid-container .edgeLabel rect {
+  background-color: var(--brand-canvas-dark) !important;
+  fill: var(--brand-canvas-dark) !important;
+}
+
+/* Sequence note text sits in a <tspan> that kept Mermaid's own colour */
+.docusaurus-mermaid-container .noteText tspan {
+  fill: var(--brand-950) !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .noteText tspan {
+  fill: var(--brand-200) !important;
+}
+
+/* Sequence block borders and arrowheads, and database relationships */
+.docusaurus-mermaid-container .loopLine,
+.docusaurus-mermaid-container .relationshipLine,
+.docusaurus-mermaid-container marker.er path,
+.docusaurus-mermaid-container marker.er circle {
+  stroke: var(--brand-700) !important;
+}
+
+.docusaurus-mermaid-container marker[id$='arrowhead'] path,
+.docusaurus-mermaid-container marker[id$='filled-head'] path {
+  fill: var(--brand-700) !important;
+  stroke: var(--brand-700) !important;
+}
+
+.docusaurus-mermaid-container marker.er circle {
+  fill: var(--brand-50) !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container .loopLine,
+[data-theme='dark'] .docusaurus-mermaid-container .relationshipLine,
+[data-theme='dark'] .docusaurus-mermaid-container marker.er path,
+[data-theme='dark'] .docusaurus-mermaid-container marker.er circle {
+  stroke: var(--brand-500) !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container marker[id$='arrowhead'] path,
+[data-theme='dark']
+  .docusaurus-mermaid-container
+  marker[id$='filled-head']
+  path {
+  fill: var(--brand-500) !important;
+  stroke: var(--brand-500) !important;
+}
+
+[data-theme='dark'] .docusaurus-mermaid-container marker.er circle {
+  fill: var(--brand-canvas-dark) !important;
+}
+
+/* Timeline: darker section colours so white text reaches 4.5:1. Mermaid also
+   brightens event boxes, which lowers the contrast further */
+.docusaurus-mermaid-container .eventWrapper {
+  filter: none !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section--1 .node-bkg {
+  fill: #0369a1 !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-0 .node-bkg {
+  fill: #15803d !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-1 .node-bkg {
+  fill: #b45309 !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-2 .node-bkg {
+  fill: #b91c1c !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-3 .node-bkg {
+  fill: #6d28d9 !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-4 .node-bkg {
+  fill: #0f766e !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-5 .node-bkg {
+  fill: #be185d !important;
+}
+
+.docusaurus-mermaid-container .timeline-node.section-6 .node-bkg {
+  fill: #4338ca !important;
+}
+
+/* Wide diagrams: a visible scrollbar, and a faded edge wherever more of the
+   diagram is out of view (phones often hide scrollbars) */
+.docusaurus-mermaid-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-500) transparent;
+}
+
+.docusaurus-mermaid-container[data-more='right'] {
+  mask-image: linear-gradient(to left, transparent, #000 48px);
+}
+
+.docusaurus-mermaid-container[data-more='left'] {
+  mask-image: linear-gradient(to right, transparent, #000 48px);
+}
+
+.docusaurus-mermaid-container[data-more='both'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 48px,
+    #000 calc(100% - 48px),
+    transparent
+  );
 }
