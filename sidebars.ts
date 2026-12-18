@@ -315,6 +315,7 @@ const sidebars: SidebarsConfig = {
             'mystic_auth/project-story/timeline/sep',
             'mystic_auth/project-story/timeline/oct',
             'mystic_auth/project-story/timeline/nov',
+            'mystic_auth/project-story/timeline/dec',
           ],
         },
         {

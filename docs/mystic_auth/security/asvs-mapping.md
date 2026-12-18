@@ -168,14 +168,14 @@ Items marked Deployment cannot be closed by the template. They need a real host 
 
 ## V10 Malicious code
 
-| Theme                             | Status  | Evidence                                                                                                                                                                      |
-| --------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dependency vulnerability scanning | Met     | `pip-audit`, `npm audit`, `trivy` in CI                                                                                                                                       |
-| Pinned container images by digest | Partial | Trivy image is digest pinned; other images not checked in this pass                                                                                                           |
-| SBOM                              | Met     | `sbom` step in CI                                                                                                                                                             |
-| Secret scanning                   | Met     | `gitleaks` over history                                                                                                                                                       |
-| Third-party notices               | Met     | `THIRD_PARTY_NOTICES/`                                                                                                                                                        |
-| Known vulnerable component        | Gap     | Vendored Go modules in the ngrok helper, see [The ngrok tunnel image embeds vulnerable Go modules](../concerns/README.md#the-ngrok-tunnel-image-embeds-vulnerable-go-modules) |
+| Theme                             | Status  | Evidence                                                                      |
+| --------------------------------- | ------- | ----------------------------------------------------------------------------- |
+| Dependency vulnerability scanning | Met     | `pip-audit`, `npm audit`, `trivy` in CI                                       |
+| Pinned container images by digest | Partial | Trivy image is digest pinned; other images not checked in this pass           |
+| SBOM                              | Met     | `sbom` step in CI                                                             |
+| Secret scanning                   | Met     | `gitleaks` over history                                                       |
+| Third-party notices               | Met     | `THIRD_PARTY_NOTICES/`                                                        |
+| Known vulnerable component        | Met     | `trivy` fails CI on fixable High and Critical findings in every shipped image |
 
 ---
 
